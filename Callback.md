@@ -3,7 +3,7 @@
 ## Callback Procedure
 
 ```purebasic
-Procedure.i UnRARCallbackProc(msg.i, UserData.l, P1.l, P2.l) 
+Procedure.i UnRARCallbackProc(Msg.i, UserData.l, P1.l, P2.l) 
   Select msg
     Case #UCM_PROCESSDATA
       
