@@ -4,7 +4,7 @@
 
 ```purebasic
 Procedure.i UnRARCallbackProc(Msg.i, UserData.l, P1.l, P2.l) 
-  Select msg
+  Select Msg
     Case #UCM_PROCESSDATA
     Case #UCM_CHANGEVOLUMEW
     Case #UCM_NEEDPASSWORDW 
@@ -17,15 +17,17 @@ EndProcedure
 ## Test Extract Files with Callback Function
 
 ```purebasic
+EnableExplicit
+
 IncludeFile "../Core/UnRAR.pbi"
 
 Global lpszLibUnRARDll.s = "UnRAR.dll"
 Global lpszSampleFilePath.s = "TestFile/example.rar"
 
-Global hLibrary = UnRARDllOpen(lpszLibUnRARDll)
+Global hLibrary.i = UnRARDllOpen(lpszLibUnRARDll)
 
-Procedure.i UnRARCallbackProc(msg.i, UserData.l, P1.l, P2.l) 
-  Select msg
+Procedure.i UnRARCallbackProc(Msg.i, UserData.l, P1.l, P2.l) 
+  Select Msg
     Case #UCM_PROCESSDATA
     Case #UCM_CHANGEVOLUMEW
     Case #UCM_NEEDPASSWORDW 
@@ -37,17 +39,17 @@ EndProcedure
 If hLibrary
   OpenConsole()
   
-  HeaderData.RARHeaderDataEx
-  ArchiveData.RAROpenArchiveDataEx
+  Define HeaderData.RARHeaderDataEx
+  Define ArchiveData.RAROpenArchiveDataEx
   
-  ArchiveDataCmt.s = Space(16383) + Chr(0)
+  Define ArchiveDataCmt.s = Space(16383) + Chr(0)
   
   ArchiveData\ArcNameW = @lpszSampleFilePath
   ArchiveData\OpenMode = #RAR_OM_EXTRACT
   ArchiveData\CmtBuf = @ArchiveDataCmt
   ArchiveData\CmtBufSize = SizeOf(ArchiveDataCmt)
   
-  hRARArchiveHandle.l = RAROpenArchiveEx(hLibrary, @ArchiveData)
+  Define hRARArchiveHandle.l = RAROpenArchiveEx(hLibrary, @ArchiveData)
    
   If ArchiveData\OpenResult = 0
     RARSetCallback(hLibrary, hRARArchiveHandle, @UnRARCallbackProc(), 0)
@@ -55,12 +57,11 @@ If hLibrary
     PrintN("Source: " + lpszSampleFilePath)
     
     While RARReadHeaderEx(hLibrary, hRARArchiveHandle, @HeaderData) = 0
-      extractFile.s = PeekS(@HeaderData\FileNameW) 
-      hUnRARProcCode.l = RARProcessFileW(hLibrary, hRARArchiveHandle, #RAR_TEST, "", "")
+      Define extractFile.s = PeekS(@HeaderData\FileNameW) 
+      Define hUnRARProcCode.l = RARProcessFileW(hLibrary, hRARArchiveHandle, #RAR_TEST, "", "")
       
       PrintN("Test File: " + extractFile)
     Wend
-    
   EndIf
   
   Input()
@@ -73,6 +74,8 @@ EndIf
 ## Test Extract Files with Callback Function (UnRARWrapper)
 
 ```purebasic
+EnableExplicit
+
 IncludeFile "../../Core/Enums.pbi"
 IncludeFile "../../Core/UnRARWrapper.pbi"
 
@@ -81,8 +84,8 @@ UseModule UnRARWrapper
 Global lpszLibUnRARDll.s = "UnRAR.dll"
 Global lpszSampleFilePath.s = "TestFile/example.rar"
 
-Procedure.i UnRARCallbackProc(msg.i, UserData.l, P1.l, P2.l) 
-  Select msg
+Procedure.i UnRARCallbackProc(Msg.i, UserData.l, P1.l, P2.l) 
+  Select Msg
     Case #UCM_PROCESSDATA
     Case #UCM_CHANGEVOLUMEW
     Case #UCM_NEEDPASSWORDW 
@@ -94,17 +97,17 @@ EndProcedure
 If DllOpen(lpszLibUnRARDll)
   OpenConsole()
   
-  HeaderData.RARHeaderDataEx
-  ArchiveData.RAROpenArchiveDataEx
+  Define HeaderData.RARHeaderDataEx
+  Define ArchiveData.RAROpenArchiveDataEx
   
-  ArchiveDataCmt.s = Space(16383) + Chr(0)
+  Define ArchiveDataCmt.s = Space(16383) + Chr(0)
   
   ArchiveData\ArcNameW = @lpszSampleFilePath
   ArchiveData\OpenMode = #RAR_OM_EXTRACT
   ArchiveData\CmtBuf = @ArchiveDataCmt
   ArchiveData\CmtBufSize = SizeOf(ArchiveDataCmt)
   
-  hRARArchiveHandle.l = UnRARArchive::OpenArchiveEx(@ArchiveData)
+  Define hRARArchiveHandle.l = UnRARArchive::OpenArchiveEx(@ArchiveData)
    
   If ArchiveData\OpenResult = 0
     UnRARArchive::SetCallback(hRARArchiveHandle, @UnRARCallbackProc(), 0)
@@ -112,8 +115,8 @@ If DllOpen(lpszLibUnRARDll)
     PrintN("Source: " + lpszSampleFilePath)
     
     While UnRARArchive::ReadHeaderEx(hRARArchiveHandle, @HeaderData) = 0
-      extractFile.s = PeekS(@HeaderData\FileNameW) 
-      hUnRARProcCode.l = UnRARArchive::ProcessFileW(hRARArchiveHandle, #RAR_TEST, "", "")
+      Define extractFile.s = PeekS(@HeaderData\FileNameW) 
+      Define hUnRARProcCode.l = UnRARArchive::ProcessFileW(hRARArchiveHandle, #RAR_TEST, "", "")
       
       PrintN("Test File: " + extractFile)
     Wend
