@@ -41,7 +41,7 @@ If hLibrary
   ArchiveData\CmtBuf = @ArchiveDataCmt
   ArchiveData\CmtBufSize = SizeOf(ArchiveDataCmt)
   
-  Define hRARArchiveHandle.l = RAROpenArchiveEx(hLibrary, @ArchiveData)
+  Define hRARArchiveHandle.i = RAROpenArchiveEx(hLibrary, @ArchiveData)
    
   If ArchiveData\OpenResult = 0
     RARSetProcessDataProc(hLibrary, hRARArchiveHandle, @UnRARProcessDataProc())
@@ -50,7 +50,7 @@ If hLibrary
     
     While RARReadHeaderEx(hLibrary, hRARArchiveHandle, @HeaderData) = 0
       Define extractFile.s = PeekS(@HeaderData\FileNameW) 
-      Define hUnRARProcCode.l = RARProcessFileW(hLibrary, hRARArchiveHandle, #RAR_TEST, "", "")
+      Define hUnRARProcCode.i = RARProcessFileW(hLibrary, hRARArchiveHandle, #RAR_TEST, "", "")
       
       PrintN("Test File: " + extractFile)
     Wend
@@ -95,7 +95,7 @@ If DllOpen(lpszLibUnRARDll)
   ArchiveData\CmtBuf = @ArchiveDataCmt
   ArchiveData\CmtBufSize = SizeOf(ArchiveDataCmt)
   
-  Define hRARArchiveHandle.l = UnRARArchive::OpenArchiveEx(@ArchiveData)
+  Define hRARArchiveHandle.i = UnRARArchive::OpenArchiveEx(@ArchiveData)
    
   If ArchiveData\OpenResult = 0
     UnRARArchive::SetProcessDataProc(hRARArchiveHandle, @UnRARProcessDataProc())
@@ -104,7 +104,7 @@ If DllOpen(lpszLibUnRARDll)
     
     While UnRARArchive::ReadHeaderEx(hRARArchiveHandle, @HeaderData) = 0
       Define extractFile.s = PeekS(@HeaderData\FileNameW) 
-      Define hUnRARProcCode.l = UnRARArchive::ProcessFileW(hRARArchiveHandle, #RAR_TEST, "", "")
+      Define hUnRARProcCode.i = UnRARArchive::ProcessFileW(hRARArchiveHandle, #RAR_TEST, "", "")
       
       PrintN("Test File: " + extractFile)
     Wend
